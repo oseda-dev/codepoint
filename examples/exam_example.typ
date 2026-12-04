@@ -432,15 +432,6 @@ Use the code block to answer the following questions:
   [```java ArrayList```s are faster than ```java LinkedList```s at retrieval operations], // T
 )
 
-#e.tf-block([Mark the following statements as either True (T) of False (F):], points: 5,
-  [```java LinkedList``` utilizes nodes and next pointers to store information], // T
-  [```java ArrayList``` is always faster than ```java LinkedList```], // F
-  [```java ArrayList``` has more flexible memory usage than ```java LinkedList```], // F
-  [```java ArrayList``` and ```java LinkedList``` implement the same ADT], // T
-  [```java ArrayList```s are faster than ```java LinkedList```s at retrieval operations], // T
-)
-
-
 
 Fill in some code below:
 #code-block(
@@ -454,3 +445,51 @@ Fill in some code below:
   
   )
   ```, width: 100%)
+
+
+
+#pagebreak()
+#e.tf-block([Mark the following statements as either True (T) of False (F):], points: 5,
+  [```java LinkedList``` utilizes nodes and next pointers to store information], // T
+  [```java ArrayList``` is always faster than ```java LinkedList```], // F
+  [```java ArrayList``` has more flexible memory usage than ```java LinkedList```], // F
+  [```java ArrayList``` and ```java LinkedList``` implement the same ADT], // T
+  [```java ArrayList```s are faster than ```java LinkedList```s at retrieval operations], // T
+)
+
+
+
+
+#e.question-block([Use the block to answer the following questions:],
+  () => e.short-answer(
+    "What is the time complexity of the method shown above?", 
+    lines: 2, 
+    points: 2
+  ),
+  () => e.multiple-choice(
+    "Which data structure would optimize this code?",
+    points: 1,
+    cols: 2,
+    [Array List],
+    [Hash Map],
+    [Linked List],
+    [Binary Tree]
+  )
+)
+
+#e.tf-block([Mark the following statements as either True (T) of False (F):], points: 5,
+  [```java LinkedList``` utilizes nodes and next pointers to store information], // T
+  [```java ArrayList``` is always faster than ```java LinkedList```], // F
+  [```java ArrayList``` has more flexible memory usage than ```java LinkedList```], // F
+  [```java ArrayList``` and ```java LinkedList``` implement the same ADT], // T
+  [```java ArrayList```s are faster than ```java LinkedList```s at retrieval operations], // T
+)
+#e.tf-block([Mark the following statements as either True (T) of False (F):], points: 5,
+  [```java LinkedList``` utilizes nodes and next pointers to store information], // T
+  [```java ArrayList``` is always faster than ```java LinkedList```], // F
+  [```java ArrayList``` has more flexible memory usage than ```java LinkedList```], // F
+  [```java ArrayList``` and ```java LinkedList``` implement the same ADT], // T
+  [```java ArrayList```s are faster than ```java LinkedList```s at retrieval operations], // T
+)
+
+#e.question("Please write your favorite algorithm below:", points: 4)
