@@ -454,3 +454,22 @@ Fill in some code below:
   
   )
   ```, width: 100%)
+
+
+
+#e.question-block([Use the block to answer the following questions:],
+  () => e.short-answer(
+    "What is the time complexity of the method shown above?", 
+    lines: 2, 
+    points: 2
+  ),
+  () => e.multiple-choice(
+    "Which data structure would optimize this code?",
+    points: 1,
+    cols: 2,
+    [Array List],
+    [Hash Map],
+    [Linked List],
+    [Binary Tree]
+  )
+)

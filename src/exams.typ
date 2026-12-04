@@ -106,6 +106,10 @@
   "num-qs", 1
 )
 
+#let cur-sub-question = counter(
+  "sub-question-n"
+)
+
 
 /// question: Create a generic question
 /// - body (content, str): Question Body
@@ -121,15 +125,33 @@
     message: "Expected points to be int, but received" + str(type(points))
   )
   
-  cur-question.update(n => n + 1)
   total-points.update(p => p + points)
-  let qnum = cur-question.get()
-  
+  let q-num = cur-question.get()
+
+
+
+  // counters return an array, despite only having 1 value
+  // this relies that is set in question-block
+  let sub-val = cur-sub-question.get().at(0)
+  let has-sub = sub-val != 0
+
+  let sub-label = if has-sub {
+    [#cur-sub-question.display("A")]
+  } else {
+    none
+  }
+
+  // only update the q num if the question has NO sub questions
+  if not has-sub {
+    cur-question.update(n => n + 1)
+  }
+
   block(width: 100%, breakable: true, inset: (bottom: 0.5em))[
     #grid(
       columns: (20pt, 1fr),
       column-gutter: 8pt,
-      text(weight: "bold")[#qnum.],
+      // TIL ~ is a non-breaking space
+      text(weight: "bold")[#q-num~#sub-label.],
       [#body #h(5pt) (#points pts)]
     )
   ]
@@ -498,4 +520,16 @@
   v(15pt * lines)
 }
 
+
+
+#let question-block(q-body, ..questions) = {
+  cur-sub-question.update(1)
+
+  for q in questions.pos() {
+    q()
+    cur-sub-question.step()
+  }
+
+  cur-sub-question.update(0)
+}
 
