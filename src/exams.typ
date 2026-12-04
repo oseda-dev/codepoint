@@ -523,6 +523,7 @@
 
 
 #let question-block(q-body, ..questions) = {
+  // basically just a wrapper, that manages some state for the question() function
   cur-sub-question.update(1)
 
   for q in questions.pos() {
@@ -530,6 +531,11 @@
     cur-sub-question.step()
   }
 
+  // disable sub-question state
+  // and keep the cur-question moving
+  cur-question.update(n => n + 1)
   cur-sub-question.update(0)
+
+
 }
 
