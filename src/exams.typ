@@ -128,8 +128,6 @@
   total-points.update(p => p + points)
   let q-num = cur-question.get()
 
-
-
   // counters return an array, despite only having 1 value
   // this relies that is set in question-block
   let sub-val = cur-sub-question.get().at(0)
